@@ -1,0 +1,7 @@
+lerobot[feetech,kinematics,transformers-dep]
+placo>=0.9.6,<0.9.16
+cmeel-urdfdom==4.0.1
+cmeel-tinyxml2==10.0.0
+readchar
+sounddevice
+dotenv==0.9.9
