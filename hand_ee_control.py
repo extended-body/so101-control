@@ -6,9 +6,9 @@ llama-server on this machine) finds your hand in the webcam image and tells whet
 flow keeps up with it between the model's answers. The gripper follows your hand: the image is a window
 onto a 2D plane in front of the arm, and the gripper goes where your palm is in it. With no hand in
 sight it rests. An open hand opens the gripper partway, a fist closes it. Saying "link" raises the arm
-to middle height, gripper pointing down, and makes it follow the hand; saying "stop" folds it, as heard
-by Distil-Whisper (also run on this machine). A window shows the webcam with the followed hand, its
-state and where the gripper is.
+to middle height, gripper pointing down without turning it, and makes it follow the hand; saying "stop"
+folds it, as heard by Distil-Whisper (also run on this machine). A window shows the webcam with the
+followed hand, its state and where the gripper is.
 
 Options, all of them optional, each followed by its default value if it has one:
 

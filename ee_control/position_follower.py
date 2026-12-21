@@ -75,7 +75,8 @@ class PositionFollower(ArmMotion):
         return np.allclose(destination, self.orderedJoints(arm_pose), atol=UNCHANGED_TARGET_TOLERANCE)
 
     def orderedJoints(self, arm_pose: dict[str, float]) -> np.ndarray:
-        return np.array([arm_pose[name] for name in self.arm_joint_names])
+        """Joints the pose leaves out stay at the angle they were last sent."""
+        return np.array([arm_pose.get(name, self.joints[f"{name}.pos"]) for name in self.arm_joint_names])
 
     def moveArm(self, dt: float) -> None:
         if self.isTravelling() and isProfileResting(self.arm):

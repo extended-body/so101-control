@@ -3,7 +3,8 @@
 A solver that starts from the current joints lets the arm wind up in awkward postures after enough
 motion. Here the same place always gives the same joints: the arm turns to face it, and of all the ways
 to bend there it takes the one with the gripper closest to pointing straight down, as far as the joints
-stay off their limits.
+stay off their limits. The wrist roll is not one of those joints: the gripper keeps the turn it has. Its tip
+sits 8 mm off the roll axis, so a gripper turned away from 0 lands up to 16 mm off the place asked for.
 
 Seen from the side the arm is three links: upper arm, forearm and hand. Every joint angle turns the
 links after it downward.
@@ -64,7 +65,6 @@ def solvePosture(position: np.ndarray, geometry: ArmGeometry) -> dict[str, float
         "shoulder_lift": float(lift[0]),
         "elbow_flex": float(elbow[0]),
         "wrist_flex": float(wrist[0]),
-        "wrist_roll": 0.0,
     }
 
 
